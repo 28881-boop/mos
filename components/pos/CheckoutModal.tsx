@@ -406,7 +406,7 @@ export default function CheckoutModal({
                   style={{ width: '220px', height: '220px', borderRadius: '8px', objectFit: 'contain' }}
                 />
                 <div style={{ color: '#333', fontSize: '0.8rem', marginTop: '6px' }}>
-                  เบอร์: {promptpayId} (ร้านมายมอสแช่แข็ง)
+                  เบอร์: {promptpayId} ({storeSettings?.storeName || 'มายมอสแช่แข็ง'})
                 </div>
                 <div style={{ color: '#003366', fontSize: '1.25rem', fontWeight: 800, marginTop: '4px' }}>
                   ฿{total.toLocaleString(undefined, { minimumFractionDigits: 2 })}

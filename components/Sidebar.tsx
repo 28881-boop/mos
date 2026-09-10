@@ -12,13 +12,14 @@ import {
   Receipt,
   Users,
   Settings,
+  LogOut,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import styles from './Sidebar.module.css';
 
 export default function Sidebar() {
   const pathname = usePathname();
-  const { user, role, switchRole, isAdmin, isEmployee } = useAuth();
+  const { user, role, logout, isAdmin, isEmployee } = useAuth();
 
   const links = [
     { href: '/', label: 'หน้าขายสินค้า (POS)', icon: Store, show: true },
@@ -58,7 +59,7 @@ export default function Sidebar() {
           })}
       </nav>
 
-      {/* User Profile & Role Switcher */}
+      {/* User Profile & Logout */}
       <div className={styles.userCard}>
         <div className={styles.userInfo}>
           <div className={styles.userName}>{user?.name || 'ผู้ใช้ทั่วไป'}</div>
@@ -72,40 +73,35 @@ export default function Sidebar() {
                   : styles.roleCustomer
               }`}
             >
-              {role === 'ADMIN' ? '🛡️ Admin' : role === 'EMPLOYEE' ? '💼 พนักงาน' : '👤 ลูกค้า'}
+              {role === 'ADMIN' ? 'แอดมิน' : role === 'EMPLOYEE' ? 'พนักงาน' : 'สมาชิก'}
             </span>
           </div>
 
-          {/* Quick Role Switcher */}
-          <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)', marginTop: '8px' }}>
-            ทดสอบสลับสิทธิ์:
-          </div>
-          <div className={styles.switcherGroup}>
-            <button
-              type="button"
-              className={`${styles.switchBtn} ${role === 'ADMIN' ? styles.activeBtn : ''}`}
-              onClick={() => switchRole('ADMIN')}
-              title="สิทธิ์ผู้ดูแลระบบ: เห็นทุกอย่างรวมถึงต้นทุนและกำไร"
-            >
-              Admin
-            </button>
-            <button
-              type="button"
-              className={`${styles.switchBtn} ${role === 'EMPLOYEE' ? styles.activeBtn : ''}`}
-              onClick={() => switchRole('EMPLOYEE')}
-              title="สิทธิ์พนักงาน: ขาย POS ได้ แต่ไม่เห็นต้นทุนและกำไร"
-            >
-              Staff
-            </button>
-            <button
-              type="button"
-              className={`${styles.switchBtn} ${role === 'CUSTOMER' ? styles.activeBtn : ''}`}
-              onClick={() => switchRole('CUSTOMER')}
-              title="สิทธิ์ลูกค้า: ดูสินค้าและสั่งซื้อ ห้ามแก้สต็อก"
-            >
-              Cust
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={logout}
+            style={{
+              marginTop: '12px',
+              width: '100%',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '8px',
+              padding: '8px 0',
+              borderRadius: '8px',
+              background: 'rgba(255, 90, 95, 0.1)',
+              border: '1px solid rgba(255, 90, 95, 0.25)',
+              color: '#ff5a5f',
+              fontSize: '0.82rem',
+              fontWeight: 500,
+              cursor: 'pointer',
+              transition: 'all 0.2s',
+            }}
+            onMouseEnter={e => { e.currentTarget.style.background = 'rgba(255, 90, 95, 0.2)'; }}
+            onMouseLeave={e => { e.currentTarget.style.background = 'rgba(255, 90, 95, 0.1)'; }}
+          >
+            <LogOut size={14} /> ออกจากระบบ
+          </button>
         </div>
       </div>
     </aside>
