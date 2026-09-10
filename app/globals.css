@@ -175,3 +175,55 @@ input {
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
+
+/* ==============================================================================
+   80mm THERMAL RECEIPT PRINT STYLES
+   ============================================================================== */
+@media print {
+  /* Hide all standard web UI elements */
+  body, html {
+    background: #fff !important;
+    color: #000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  aside, nav, header, .no-print, button, main > *:not(.receipt-modal-backdrop) {
+    display: none !important;
+  }
+
+  .receipt-modal-backdrop {
+    position: static !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+    display: block !important;
+    inset: auto !important;
+  }
+
+  .receipt-modal-card {
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    max-width: 100% !important;
+    width: 80mm !important;
+    margin: 0 auto !important;
+    background: #fff !important;
+  }
+
+  #receipt-print-area {
+    width: 80mm !important;
+    max-width: 80mm !important;
+    margin: 0 auto !important;
+    padding: 2mm 3mm !important;
+    box-sizing: border-box !important;
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  @page {
+    size: 80mm auto;
+    margin: 0;
+  }
+}
+

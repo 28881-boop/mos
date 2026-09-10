@@ -4,39 +4,96 @@
   gap: 24px;
 }
 
+.headerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
 .title {
-  font-size: 2rem;
+  font-size: 1.8rem;
   font-weight: 700;
   margin: 0;
 }
 
+/* Date Filter Tabs */
+.filterBar {
+  display: flex;
+  background: var(--bg-secondary);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: 4px;
+  gap: 4px;
+}
+
+.filterBtn {
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: transparent;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.filterBtn:hover {
+  color: #fff;
+}
+
+.filterBtn.activeFilter {
+  background: linear-gradient(135deg, var(--accent-secondary), var(--accent-primary));
+  color: #000;
+  font-weight: 600;
+}
+
+/* Stats Cards Grid */
 .statsGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
 }
 
 .statCard {
-  padding: 24px;
+  padding: 20px;
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 16px;
+  transition: var(--transition);
+}
+
+.statCard:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 242, 254, 0.3);
 }
 
 .iconWrapper {
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
   background: rgba(0, 242, 254, 0.1);
   display: flex;
   align-items: center;
   justify-content: center;
   color: var(--accent-primary);
+  flex-shrink: 0;
 }
 
 .iconWrapper.profit {
   background: rgba(0, 208, 132, 0.1);
   color: var(--success);
+}
+
+.iconWrapper.cost {
+  background: rgba(255, 184, 0, 0.1);
+  color: #ffb800;
+}
+
+.iconWrapper.orders {
+  background: rgba(79, 172, 254, 0.1);
+  color: var(--accent-secondary);
 }
 
 .statInfo {
@@ -45,32 +102,166 @@
 
 .statLabel {
   color: var(--text-secondary);
-  font-size: 0.95rem;
+  font-size: 0.85rem;
   margin-bottom: 4px;
 }
 
 .statValue {
-  font-size: 2rem;
+  font-size: 1.6rem;
   font-weight: 700;
   color: var(--text-primary);
+  line-height: 1.2;
 }
 
 .statValue.profit {
   color: var(--success);
 }
 
-.historySection {
-  margin-top: 20px;
+.statValue.cost {
+  color: #ffb800;
 }
 
-.historyTitle {
-  font-size: 1.5rem;
+/* Charts & Widgets Layout */
+.dashboardGrid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+}
+
+.chartCard {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.chartHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.chartTitle {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.chartContainer {
+  height: 220px;
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  padding-top: 20px;
+  border-bottom: 1px solid var(--glass-border);
+  padding-bottom: 8px;
+}
+
+.chartBarGroup {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.chartBar {
+  width: 100%;
+  max-width: 38px;
+  background: linear-gradient(180deg, var(--accent-primary), rgba(0, 242, 254, 0.2));
+  border-radius: 6px 6px 0 0;
+  transition: height 0.5s ease;
+  min-height: 4px;
+  position: relative;
+}
+
+.chartBar.profitBar {
+  background: linear-gradient(180deg, var(--success), rgba(0, 208, 132, 0.2));
+}
+
+.chartLabel {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+/* Top Sellers Card */
+.sideWidget {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.widgetTitle {
+  font-size: 1.1rem;
   font-weight: 600;
   margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
+.sellerList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sellerItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.sellerImage {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.sellerInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.sellerName {
+  font-size: 0.85rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sellerQty {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.sellerRevenue {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--accent-primary);
+}
+
+/* Alerts Section */
+.alertsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.alertCard {
+  padding: 20px;
+}
+
+/* Table */
 .tableContainer {
   overflow-x: auto;
+  border-radius: var(--radius-lg);
 }
 
 .table {
@@ -80,23 +271,28 @@
 
 .table th {
   text-align: left;
-  padding: 16px;
+  padding: 14px 16px;
   border-bottom: 1px solid var(--glass-border);
   color: var(--text-secondary);
-  font-weight: 500;
+  font-size: 0.85rem;
+  font-weight: 600;
 }
 
 .table td {
-  padding: 16px;
+  padding: 14px 16px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.table tr:last-child td {
-  border-bottom: none;
+  font-size: 0.88rem;
 }
 
 .emptyState {
   text-align: center;
-  padding: 40px;
+  padding: 30px;
   color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 1024px) {
+  .dashboardGrid, .alertsGrid {
+    grid-template-columns: 1fr;
+  }
 }

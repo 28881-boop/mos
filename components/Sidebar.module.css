@@ -4,21 +4,22 @@
   border-right: 1px solid var(--glass-border);
   display: flex;
   flex-direction: column;
-  padding: 24px 16px;
+  padding: 20px 14px;
   height: 100vh;
   position: fixed;
   top: 0;
   left: 0;
   z-index: 100;
+  transition: var(--transition);
 }
 
 .logo {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 0 12px 32px 12px;
+  padding: 0 8px 20px 8px;
   border-bottom: 1px solid var(--glass-border);
-  margin-bottom: 24px;
+  margin-bottom: 16px;
 }
 
 .logoIcon {
@@ -26,29 +27,33 @@
   width: 32px;
   height: 32px;
   filter: drop-shadow(0 0 8px rgba(0, 242, 254, 0.4));
+  flex-shrink: 0;
 }
 
 .logoText {
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 700;
   color: var(--text-primary);
   letter-spacing: 0.5px;
+  white-space: nowrap;
 }
 
 .nav {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   flex: 1;
+  overflow-y: auto;
 }
 
 .navLink {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 12px 16px;
+  padding: 10px 14px;
   border-radius: var(--radius-md);
   color: var(--text-secondary);
+  font-size: 0.92rem;
   font-weight: 500;
   transition: var(--transition);
 }
@@ -56,15 +61,99 @@
 .navLink:hover {
   background-color: rgba(255, 255, 255, 0.05);
   color: var(--text-primary);
+  transform: translateX(3px);
 }
 
 .navLink.active {
-  background-color: rgba(0, 242, 254, 0.1);
+  background-color: rgba(0, 242, 254, 0.12);
   color: var(--accent-primary);
   border-left: 3px solid var(--accent-primary);
+  font-weight: 600;
 }
 
 .navIcon {
-  width: 20px;
-  height: 20px;
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
+
+.userCard {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--glass-border);
+}
+
+.userInfo {
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.userName {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.roleBadge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-top: 4px;
+  text-transform: uppercase;
+}
+
+.roleAdmin {
+  background: rgba(0, 242, 254, 0.15);
+  color: var(--accent-primary);
+  border: 1px solid rgba(0, 242, 254, 0.3);
+}
+
+.roleEmployee {
+  background: rgba(0, 208, 132, 0.15);
+  color: var(--success);
+  border: 1px solid rgba(0, 208, 132, 0.3);
+}
+
+.roleCustomer {
+  background: rgba(255, 184, 0, 0.15);
+  color: #ffb800;
+  border: 1px solid rgba(255, 184, 0, 0.3);
+}
+
+.switcherGroup {
+  display: flex;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.switchBtn {
+  flex: 1;
+  font-size: 0.72rem;
+  padding: 4px 6px;
+  border-radius: 6px;
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+  border: 1px solid var(--glass-border);
+  cursor: pointer;
+  text-align: center;
+  transition: var(--transition);
+}
+
+.switchBtn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.switchBtn.activeBtn {
+  background: var(--accent-primary);
+  color: #000;
+  font-weight: 600;
+  border-color: var(--accent-primary);
 }

@@ -1,59 +1,103 @@
 .container {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 20px;
 }
 
 .header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
 }
 
 .title {
-  font-size: 2rem;
+  font-size: 1.8rem;
   font-weight: 700;
   margin: 0;
 }
 
-.addProductForm {
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-lg);
-  padding: 24px;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 16px;
-  align-items: end;
+/* Tabs */
+.tabBar {
+  display: flex;
+  gap: 10px;
+  border-bottom: 1px solid var(--glass-border);
+  padding-bottom: 8px;
 }
 
-.formGroup {
+.tabBtn {
+  padding: 8px 18px;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: transparent;
+  cursor: pointer;
+  transition: var(--transition);
   display: flex;
-  flex-direction: column;
+  align-items: center;
   gap: 8px;
 }
 
-.label {
-  font-size: 0.9rem;
-  color: var(--text-secondary);
+.tabBtn:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.05);
 }
 
-.input {
-  background: rgba(0, 0, 0, 0.2);
+.tabBtn.activeTab {
+  background: rgba(0, 242, 254, 0.12);
+  color: var(--accent-primary);
+  border: 1px solid rgba(0, 242, 254, 0.3);
+  font-weight: 600;
+}
+
+/* Filter Bar */
+.filterBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.searchBox {
+  display: flex;
+  align-items: center;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-full);
+  padding: 8px 16px;
+  width: 320px;
+}
+
+.searchInput {
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  flex: 1;
+  outline: none;
+  margin-left: 8px;
+  font-size: 0.9rem;
+}
+
+.filterSelect {
+  background: var(--glass-bg);
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-md);
-  padding: 10px 16px;
   color: var(--text-primary);
-  font-size: 1rem;
+  padding: 8px 14px;
+  font-size: 0.88rem;
   outline: none;
-  transition: var(--transition);
+  cursor: pointer;
 }
 
-.input:focus {
-  border-color: var(--accent-primary);
-  box-shadow: 0 0 0 2px rgba(0, 242, 254, 0.2);
+.filterSelect option {
+  background: var(--bg-secondary);
+  color: #fff;
 }
 
+/* Table */
 .tableContainer {
   overflow-x: auto;
 }
@@ -65,35 +109,44 @@
 
 .table th {
   text-align: left;
-  padding: 16px;
+  padding: 14px 16px;
   border-bottom: 1px solid var(--glass-border);
   color: var(--text-secondary);
-  font-weight: 500;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .table td {
-  padding: 16px;
+  padding: 14px 16px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   vertical-align: middle;
+  font-size: 0.9rem;
 }
 
-.table tr:last-child td {
-  border-bottom: none;
+.table tr:hover td {
+  background: rgba(255, 255, 255, 0.02);
 }
 
 .productImage {
-  width: 48px;
-  height: 48px;
+  width: 46px;
+  height: 46px;
   border-radius: var(--radius-md);
   object-fit: cover;
 }
 
-.actionBtn {
-  background: rgba(255, 90, 95, 0.1);
-  color: var(--danger);
-  border: 1px solid rgba(255, 90, 95, 0.2);
-  width: 36px;
-  height: 36px;
+.actionBtns {
+  display: flex;
+  gap: 8px;
+}
+
+.editBtn {
+  background: rgba(0, 242, 254, 0.1);
+  color: var(--accent-primary);
+  border: 1px solid rgba(0, 242, 254, 0.25);
+  width: 34px;
+  height: 34px;
   border-radius: var(--radius-md);
   display: inline-flex;
   align-items: center;
@@ -102,8 +155,152 @@
   transition: var(--transition);
 }
 
-.actionBtn:hover {
+.editBtn:hover {
+  background: var(--accent-primary);
+  color: #000;
+}
+
+.deleteBtn {
+  background: rgba(255, 90, 95, 0.1);
+  color: var(--danger);
+  border: 1px solid rgba(255, 90, 95, 0.2);
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.deleteBtn:hover {
   background: var(--danger);
   color: white;
-  transform: translateY(-2px);
+}
+
+/* Modal Form */
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modalCard {
+  width: 100%;
+  maxWidth: 680px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  animation: fadeIn 0.25s ease;
+}
+
+.modalHeader {
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--glass-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modalBody {
+  padding: 24px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.fullCol {
+  grid-column: 1 / -1;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.input, .select, .textarea {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  outline: none;
+  transition: var(--transition);
+}
+
+.select option {
+  background: var(--bg-secondary);
+  color: #fff;
+}
+
+.input:focus, .select:focus, .textarea:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 2px rgba(0, 242, 254, 0.2);
+}
+
+.modalFooter {
+  padding: 16px 24px;
+  border-top: 1px solid var(--glass-border);
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  background: var(--bg-primary);
+}
+
+/* Badges */
+.badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.badgeSuccess {
+  background: rgba(0, 208, 132, 0.15);
+  color: var(--success);
+  border: 1px solid rgba(0, 208, 132, 0.3);
+}
+
+.badgeWarning {
+  background: rgba(255, 184, 0, 0.15);
+  color: #ffb800;
+  border: 1px solid rgba(255, 184, 0, 0.3);
+}
+
+.badgeDanger {
+  background: rgba(255, 90, 95, 0.15);
+  color: var(--danger);
+  border: 1px solid rgba(255, 90, 95, 0.3);
+}
+
+@media (max-width: 640px) {
+  .formGrid {
+    grid-template-columns: 1fr;
+  }
 }
